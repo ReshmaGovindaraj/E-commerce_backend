@@ -10,3 +10,11 @@ exports.create = (d, cb) =>
 exports.getAll = cb => db.query("SELECT * FROM products", cb);
 exports.delete = (id, cb) =>
   db.query("DELETE FROM products WHERE id=?", [id], cb);
+
+
+exports.update = (data, cb) =>
+  db.query(
+    "UPDATE products SET name=?, price=?, stock=? WHERE id=?",
+    data,
+    cb
+  );
